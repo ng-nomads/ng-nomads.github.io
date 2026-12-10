@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ng-nomads: open-source tools for Angular teams">
+  <rect width="1200" height="630" fill="#f6f8fb"/>
+  <rect x="0" y="0" width="12" height="630" fill="#0062C4"/>
+  <g transform="translate(96 96) scale(0.25)">
+    <rect width="512" height="512" rx="112" fill="#0062C4"/><path d="M108 330V232A58 58 0 0 1 224 232V330M288 330V232A58 58 0 0 1 404 232V330" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="250" y="190" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#191c21">ng-nomads</text>
+  <text x="96" y="340" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#191c21">Open-source tools</text>
+  <text x="96" y="420" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#191c21">for Angular teams.</text>
+  <text x="96" y="500" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#41474f">Docs, migrations and Storybook addons for Angular.</text>
+  <text x="96" y="568" font-family="'Roboto Mono', Menlo, monospace" font-size="28" fill="#0062C4">ngnomads.dev</text>
+</svg>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{name}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://ngnomads.dev/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="https://ngnomads.dev/assets/social-card.png">
+<link rel="icon" href="{{url}}favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{{jsonld}}</script>
+<style>{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="https://ngnomads.dev/" aria-label="ng-nomads home"><img src="{{mark}}" alt="" width="32" height="32"><span class="sep" aria-hidden="true">/</span><span class="pkg">{{name}}</span></a>
+  <nav class="nav" aria-label="Package links">
+    <a href="https://www.npmjs.com/package/{{npm}}">npm</a>{{githubLink}}
+  </nav>
+</header>
+<div class="wrap layout">
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>{{toc}}</ul></aside>
+  <main id="main" class="article">
+    <div class="install"><code id="install-cmd">npm i -D {{npm}}</code><button class="copy" type="button" data-copy="install-cmd" aria-label="Copy the install command">Copy</button></div>
+    {{content}}
+  </main>
+</div>
+<footer>
+  <div class="wrap">Part of <a href="https://ngnomads.dev/">ng-nomads</a> — <a href="https://ngnomads.dev/">ngnomads.dev</a></div>
+</footer>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var text = document.getElementById(button.dataset.copy).innerText;
+      var name = button.getAttribute('aria-label');
+      var done = function (label) {
+        button.textContent = label; button.setAttribute('aria-label', label);
+        setTimeout(function () { button.textContent = 'Copy'; button.setAttribute('aria-label', name); }, 2000);
+      };
+      if (!navigator.clipboard) { done('Copy failed'); return; }
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Copy failed'); });
+    });
+  });
+  // Mark the table of contents entry of the section in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  if ('IntersectionObserver' in window && links.length) {
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('on'); });
+        byId[e.target.id].classList.add('on');
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) observer.observe(el); });
+  }
+</script>
+</body>
+</html>

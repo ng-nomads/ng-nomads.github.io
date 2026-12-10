@@ -1,0 +1,12 @@
+{
+  "name": "ng-nomads-readme-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Builds a static site from a package README.",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "marked": "^15.0.0",
+    "marked-gfm-heading-id": "^4.1.0"
+  }
+}

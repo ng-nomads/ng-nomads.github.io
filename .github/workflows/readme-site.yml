@@ -1,0 +1,56 @@
+# Reusable workflow: build a package README into a site and publish it to GitHub Pages.
+#
+# Caller snippet, saved as .github/workflows/pages.yml in the package repo
+# (repo settings: Pages, Source = GitHub Actions; custom domain <name>.ngnomads.dev):
+#
+#   name: Pages
+#   on: { push: { branches: [main] }, workflow_dispatch: {} }
+#   permissions: { contents: read, pages: write, id-token: write }
+#   jobs:
+#     site:
+#       uses: ng-nomads/ng-nomads.github.io/.github/workflows/readme-site.yml@main
+#       with: { name: tailwind2css, npm: '@ng-nomads/tailwind2css', github: ng-nomads/tailwind2css, url: 'https://tailwind2css.ngnomads.dev/' }
+name: readme-site
+on:
+  workflow_call:
+    inputs:
+      name: { description: Package name, required: true, type: string }
+      npm: { description: 'npm package, for example @ng-nomads/name', required: true, type: string }
+      github: { description: 'owner/repo. Leave empty for a private repo.', required: false, type: string, default: '' }
+      url: { description: 'Site URL, for example https://name.ngnomads.dev/', required: true, type: string }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: pkg }
+      - uses: actions/checkout@v4
+        with: { repository: ng-nomads/ng-nomads.github.io, path: tpl }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: tpl/readme-site
+      - name: Build the site
+        env:
+          NAME: ${{ inputs.name }}
+          NPM: ${{ inputs.npm }}
+          GITHUB_SLUG: ${{ inputs.github }}
+          SITE_URL: ${{ inputs.url }}
+        run: |
+          args=(--repo pkg --out _site --name "$NAME" --npm "$NPM" --url "$SITE_URL")
+          if [ -n "$GITHUB_SLUG" ]; then args+=(--github "$GITHUB_SLUG"); fi
+          node tpl/readme-site/build.mjs "${args[@]}"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
