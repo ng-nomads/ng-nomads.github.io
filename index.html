@@ -247,13 +247,19 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   <section id="projects" aria-labelledby="projects-title">
     <div class="wrap">
       <h2 id="projects-title">Projects</h2>
-      <p class="intro">Five tools, all open source under the MIT licence. Each one has its own site, which is generated from its README, because we believe in documentation that cannot drift.</p>
+      <p class="intro">Six tools, all open source under the MIT licence. Each one has its own site, which is generated from its README, because we believe in documentation that cannot drift.</p>
       <div class="cards">
         <article class="card">
           <h3><a href="https://neodocs.ngnomads.dev/">neo-docs</a></h3>
           <p>Docs sites for Angular libraries, with a live anatomy view of each component. It reads your source, so the API tables match the code.</p>
           <div class="install"><code id="i1">npm i -D @ng-nomads/neo-docs</code><button class="copy" type="button" data-copy="i1" aria-label="Copy the neo-docs install command">Copy</button></div>
           <div class="links"><a href="https://neodocs.ngnomads.dev/">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/neo-docs">npm</a><a href="https://github.com/ng-nomads/neo-docs">GitHub</a></div>
+        </article>
+        <article class="card">
+          <h3><a href="https://mcpify.ngnomads.dev/">mcpify</a></h3>
+          <p>Gives any Angular library an MCP server, so AI assistants look up its real components, inputs and usage. Works from the installed package, even with no docs; Storybook, Compodoc or neo-docs data make it richer.</p>
+          <div class="install"><code id="i6">npx @ng-nomads/mcpify --package @acme/ui</code><button class="copy" type="button" data-copy="i6" aria-label="Copy the mcpify command">Copy</button></div>
+          <div class="links"><a href="https://mcpify.ngnomads.dev/">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/mcpify">npm</a><a href="https://github.com/ng-nomads/mcpify">GitHub</a></div>
         </article>
         <article class="card">
           <h3><a href="https://ngflex2tailwind.ngnomads.dev/">ngflex2tailwind</a></h3>
@@ -288,7 +294,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
       <h2 id="next-title">What's next</h2>
       <p class="intro">These are intentions, not promises. Promises get a lawyer. Intentions only get a milestone.</p>
       <ul class="roadmap">
-        <li><strong>An MCP server for neo-docs</strong><span>So that AI assistants can read your component docs instead of guessing them. The model gets the real API; you get fewer creative inputs.</span></li>
+        <li><strong>A built-in MCP server in neo-docs</strong><span>mcpify already reads neo-docs data. Next, <code>neo-docs mcp</code> serves it straight from your docs site. The model gets the real API; you get fewer creative inputs.</span></li>
         <li><strong>More migration tools</strong><span>For old Angular codebases, the kind with a comment that says "temporary" and a date from a previous decade.</span></li>
         <li><strong>Anatomy views everywhere</strong><span>Docs, Storybook and wherever else a component deserves to be explained with an arrow.</span></li>
         <li><strong>Angular docs as the best thing in your repo</strong><span>Written once, checked in CI, and read by people and machines alike.</span></li>
