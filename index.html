@@ -137,9 +137,11 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .card p { margin: 0; color: var(--ink-2); font-size: 16px; flex: 1; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
 .links a { display: inline-flex; align-items: center; min-height: 40px; }
-.downloads { display: flex; flex-wrap: wrap; gap: 12px 28px; min-height: 62px; margin: 4px 0; font-family: 'Roboto Counter', var(--sans); font-weight: 500; }
+.downloads { display: flex; min-height: 62px; margin: 4px 0; font-family: 'Roboto Counter', var(--sans); font-weight: 500; }
+.downloads a { text-decoration: none; }
 .board { display: flex; align-items: flex-end; gap: 3px; height: 40px; }
-.board-label { display: block; margin-top: 6px; color: var(--ink-3); font-size: 12px; line-height: 16px; letter-spacing: 0.5px; }
+.board-label { display: block; margin-top: 6px; color: var(--accent); font-size: 12px; line-height: 16px; letter-spacing: 0.5px; text-decoration: underline; }
+.downloads a:hover .board-label { color: var(--accent-hover); }
 .comma { color: var(--ink-3); font-size: 24px; line-height: 28px; }
 .flap { position: relative; width: 28px; height: 40px; perspective: 160px; font-size: 26px; line-height: 40px; text-align: center; color: var(--ink); }
 .half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--surface-2); backface-visibility: hidden; }
@@ -349,7 +351,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   });
 
   // Download counters, in the style of an airport split-flap board.
-  // npm gives one number per day for the last 30 days. The last 7 days are the week.
+  // Each counter shows the npm downloads of the last 7 days and links to the npm page with the same number.
   // npm sometimes refuses a request, so the page asks again two times. After that the row stays empty.
   (function () {
     var FLIP_MS = 110;
@@ -395,12 +397,13 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
       show(flap, from);
     }
 
-    function addCounter(row, count, label) {
+    function addCounter(row, count) {
+      var label = 'weekly downloads on npm';
       var text = count.toLocaleString('en');
-      var counter = document.createElement('div');
+      var counter = document.createElement('a');
       var board = document.createElement('div');
       var caption = document.createElement('span');
-      counter.setAttribute('role', 'img');
+      counter.href = 'https://www.npmjs.com/package/' + row.dataset.downloads;
       counter.setAttribute('aria-label', text + ' ' + label);
       board.className = 'board';
       caption.className = 'board-label';
@@ -423,11 +426,9 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
       });
     }, { threshold: 0.6 });
 
-    function sum(days) { return days.reduce(function (total, day) { return total + day.downloads; }, 0); }
-
     async function load(name, retries) {
       try {
-        var reply = await fetch('https://api.npmjs.org/downloads/range/last-month/' + name);
+        var reply = await fetch('https://api.npmjs.org/downloads/point/last-week/' + name);
         if (!reply.ok) { throw new Error('npm status ' + reply.status); }
         return await reply.json();
       } catch (error) {
@@ -440,8 +441,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
     document.querySelectorAll('[data-downloads]').forEach(function (row) {
       load(row.dataset.downloads, 2)
         .then(function (data) {
-          addCounter(row, sum(data.downloads.slice(-7)), 'weekly downloads');
-          addCounter(row, sum(data.downloads), 'monthly downloads');
+          addCounter(row, data.downloads);
           if (watcher) { watcher.observe(row); }
         })
         .catch(function () {});
