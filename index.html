@@ -35,6 +35,8 @@
 }
 </script>
 <style>
+/* Roboto 500, only the characters of the download counters. */
+@font-face { font-family: 'Roboto Counter'; src: url('assets/roboto-counter.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 :root {
   --paper: #f6f8fb;
   --surface: #ffffff;
@@ -135,8 +137,16 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .card p { margin: 0; color: var(--ink-2); font-size: 16px; flex: 1; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
 .links a { display: inline-flex; align-items: center; min-height: 40px; }
-.downloads { display: flex; flex-wrap: wrap; gap: 0 20px; min-height: 24px; color: var(--ink-3); font-size: 15px; line-height: 24px; }
-.downloads strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.downloads { display: flex; flex-wrap: wrap; gap: 12px 28px; min-height: 62px; margin: 4px 0; font-family: 'Roboto Counter', var(--sans); font-weight: 500; }
+.board { display: flex; align-items: flex-end; gap: 3px; height: 40px; }
+.board-label { display: block; margin-top: 6px; color: var(--ink-3); font-size: 12px; line-height: 16px; letter-spacing: 0.5px; }
+.comma { color: var(--ink-3); font-size: 24px; line-height: 28px; }
+.flap { position: relative; width: 28px; height: 40px; perspective: 160px; font-size: 26px; line-height: 40px; text-align: center; color: var(--ink); }
+.half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--surface-2); backface-visibility: hidden; }
+.half span { display: block; height: 40px; }
+.half.upper { top: 0; border-radius: 6px 6px 0 0; transform-origin: bottom; border-bottom: 1px solid var(--surface); }
+.half.lower { bottom: 0; border-radius: 0 0 6px 6px; transform-origin: top; }
+.half.lower span { margin-top: -20px; }
 .install { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--code-bg); padding: 0 4px 0 12px; min-height: 40px; max-width: 100%; }
 .install code { font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .copy { min-width: 48px; min-height: 36px; padding: 0 10px; border: 0; background: transparent; color: var(--ink-2); font: 500 14px/1 var(--sans); cursor: pointer; border-radius: 6px; }
@@ -173,7 +183,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   section { padding: 48px 0; }
   h2 { font-size: 26px; }
   .intro { font-size: 16px; margin-bottom: 28px; }
-  .grid, .points, .cards { grid-template-columns: 1fr; gap: 28px; }
+  .grid, .points, .cards { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .cards { gap: 16px; }
   .roadmap li { grid-template-columns: 1fr; }
 }
@@ -338,25 +348,105 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
     });
   });
 
-  // Download counts: npm gives one number per day for the last 30 days. The last 7 days are the week.
-  // If npm does not answer, the row stays empty.
-  document.querySelectorAll('[data-downloads]').forEach(function (row) {
-    var add = function (count, label) {
-      var item = document.createElement('span');
-      var number = document.createElement('strong');
-      number.textContent = count.toLocaleString('en');
-      item.append(number, ' ' + label);
-      row.append(item);
-    };
-    var sum = function (days) { return days.reduce(function (total, day) { return total + day.downloads; }, 0); };
-    fetch('https://api.npmjs.org/downloads/range/last-month/' + row.dataset.downloads)
-      .then(function (reply) { if (!reply.ok) { throw new Error('npm status ' + reply.status); } return reply.json(); })
-      .then(function (data) {
-        add(sum(data.downloads.slice(-7)), 'weekly downloads');
-        add(sum(data.downloads), 'monthly');
-      })
-      .catch(function () {});
-  });
+  // Download counters, in the style of an airport split-flap board.
+  // npm gives one number per day for the last 30 days. The last 7 days are the week.
+  // npm sometimes refuses a request, so the page asks again two times. After that the row stays empty.
+  (function () {
+    var FLIP_MS = 110;
+    var still = !('IntersectionObserver' in window) || !Element.prototype.animate ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function makeHalf(flap, side, text) {
+      var half = document.createElement('span');
+      var face = document.createElement('span');
+      half.className = 'half ' + side;
+      face.textContent = text;
+      half.append(face);
+      flap.append(half);
+      return half;
+    }
+
+    // One flap turns: the old upper half falls, then the new lower half lands.
+    function flip(flap, from, to) {
+      flap.replaceChildren();
+      makeHalf(flap, 'upper', to);
+      makeHalf(flap, 'lower', from);
+      var falling = makeHalf(flap, 'upper', from);
+      var landing = makeHalf(flap, 'lower', to);
+      var half = FLIP_MS / 2;
+      falling.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: half, easing: 'ease-in', fill: 'forwards' });
+      return landing.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: half, delay: half, easing: 'ease-out', fill: 'both' }).finished;
+    }
+
+    function show(flap, digit) {
+      flap.replaceChildren();
+      makeHalf(flap, 'upper', digit);
+      makeHalf(flap, 'lower', digit);
+    }
+
+    // A flap starts blank and turns through 0, 1, 2 ... until it shows its digit.
+    async function run(flap) {
+      var target = Number(flap.dataset.digit);
+      var from = '';
+      for (var digit = 0; digit <= target; digit++) {
+        await flip(flap, from, String(digit));
+        from = String(digit);
+      }
+      show(flap, from);
+    }
+
+    function addCounter(row, count, label) {
+      var text = count.toLocaleString('en');
+      var counter = document.createElement('div');
+      var board = document.createElement('div');
+      var caption = document.createElement('span');
+      counter.setAttribute('role', 'img');
+      counter.setAttribute('aria-label', text + ' ' + label);
+      board.className = 'board';
+      caption.className = 'board-label';
+      caption.textContent = label;
+      text.split('').forEach(function (character) {
+        var cell = document.createElement('span');
+        if (character === ',') { cell.className = 'comma'; cell.textContent = ','; }
+        else { cell.className = 'flap'; cell.dataset.digit = character; show(cell, still ? character : ''); }
+        board.append(cell);
+      });
+      counter.append(board, caption);
+      row.append(counter);
+    }
+
+    var watcher = still ? null : new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        watcher.unobserve(entry.target);
+        entry.target.querySelectorAll('.flap').forEach(run);
+      });
+    }, { threshold: 0.6 });
+
+    function sum(days) { return days.reduce(function (total, day) { return total + day.downloads; }, 0); }
+
+    async function load(name, retries) {
+      try {
+        var reply = await fetch('https://api.npmjs.org/downloads/range/last-month/' + name);
+        if (!reply.ok) { throw new Error('npm status ' + reply.status); }
+        return await reply.json();
+      } catch (error) {
+        if (retries === 0) { throw error; }
+        await new Promise(function (resolve) { setTimeout(resolve, 2000); });
+        return load(name, retries - 1);
+      }
+    }
+
+    document.querySelectorAll('[data-downloads]').forEach(function (row) {
+      load(row.dataset.downloads, 2)
+        .then(function (data) {
+          addCounter(row, sum(data.downloads.slice(-7)), 'weekly downloads');
+          addCounter(row, sum(data.downloads), 'monthly downloads');
+          if (watcher) { watcher.observe(row); }
+        })
+        .catch(function () {});
+    });
+  })();
 </script>
 </body>
 </html>
