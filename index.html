@@ -135,6 +135,8 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .card p { margin: 0; color: var(--ink-2); font-size: 16px; flex: 1; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
 .links a { display: inline-flex; align-items: center; min-height: 40px; }
+.downloads { display: flex; flex-wrap: wrap; gap: 0 20px; min-height: 24px; color: var(--ink-3); font-size: 15px; line-height: 24px; }
+.downloads strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .install { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--code-bg); padding: 0 4px 0 12px; min-height: 40px; max-width: 100%; }
 .install code { font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .copy { min-width: 48px; min-height: 36px; padding: 0 10px; border: 0; background: transparent; color: var(--ink-2); font: 500 14px/1 var(--sans); cursor: pointer; border-radius: 6px; }
@@ -253,36 +255,42 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
           <h3><a href="https://neodocs.ngnomads.dev/">neo-docs</a></h3>
           <p>Docs sites for Angular libraries, with a live anatomy view of each component. It reads your source, so the API tables match the code.</p>
           <div class="install"><code id="i1">npm i -D @ng-nomads/neo-docs</code><button class="copy" type="button" data-copy="i1" aria-label="Copy the neo-docs install command">Copy</button></div>
+          <div class="downloads" data-downloads="@ng-nomads/neo-docs"></div>
           <div class="links"><a href="https://neodocs.ngnomads.dev/">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/neo-docs">npm</a><a href="https://github.com/ng-nomads/neo-docs">GitHub</a></div>
         </article>
         <article class="card">
           <h3><a href="https://mcpify.ngnomads.dev/">mcpify</a></h3>
           <p>Gives any Angular library an MCP server, so AI assistants look up its real components, inputs and usage. Works from the installed package, even with no docs; Storybook, Compodoc or neo-docs data make it richer.</p>
           <div class="install"><code id="i6">npx @ng-nomads/mcpify --package @acme/ui</code><button class="copy" type="button" data-copy="i6" aria-label="Copy the mcpify command">Copy</button></div>
+          <div class="downloads" data-downloads="@ng-nomads/mcpify"></div>
           <div class="links"><a href="https://mcpify.ngnomads.dev/">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/mcpify">npm</a><a href="https://github.com/ng-nomads/mcpify">GitHub</a></div>
         </article>
         <article class="card">
           <h3><a href="https://ngflex2tailwind.ngnomads.dev/">ngflex2tailwind</a></h3>
           <p>Angular Flex Layout is deprecated. This tool migrates its directives, such as <code>fxLayout</code> and <code>fxFlex</code>, to Tailwind classes.</p>
           <div class="install"><code id="i2">npx @ng-nomads/ngflex2tailwind</code><button class="copy" type="button" data-copy="i2" aria-label="Copy the ngflex2tailwind command">Copy</button></div>
+          <div class="downloads" data-downloads="@ng-nomads/ngflex2tailwind"></div>
           <div class="links"><a href="https://ngflex2tailwind.ngnomads.dev/">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/ngflex2tailwind">npm</a><a href="https://github.com/ng-nomads/ngflex2tailwind">GitHub</a></div>
         </article>
         <article class="card">
           <h3><a href="https://tailwind2css.ngnomads.dev/">tailwind2css</a></h3>
           <p>Turns the Tailwind classes in your HTML, TypeScript and SCSS into plain CSS rules, for when you want to leave Tailwind.</p>
           <div class="install"><code id="i3">npx @ng-nomads/tailwind2css</code><button class="copy" type="button" data-copy="i3" aria-label="Copy the tailwind2css command">Copy</button></div>
+          <div class="downloads" data-downloads="@ng-nomads/tailwind2css"></div>
           <div class="links"><a href="https://tailwind2css.ngnomads.dev/">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/tailwind2css">npm</a><a href="https://github.com/ng-nomads/tailwind2css">GitHub</a></div>
         </article>
         <article class="card">
           <h3><a href="https://storybook-addon-code.ngnomads.dev/">storybook-addon-code</a></h3>
           <p>A Storybook panel that shows the HTML, TS and SCSS of the current story, with a copy button for each file.</p>
           <div class="install"><code id="i4">npm i -D @ng-nomads/storybook-addon-code</code><button class="copy" type="button" data-copy="i4" aria-label="Copy the storybook-addon-code install command">Copy</button></div>
+          <div class="downloads" data-downloads="@ng-nomads/storybook-addon-code"></div>
           <div class="links"><a href="https://storybook-addon-code.ngnomads.dev/">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/storybook-addon-code">npm</a><a href="https://github.com/ng-nomads/storybook-addon-code">GitHub</a></div>
         </article>
         <article class="card">
           <h3><a href="https://storybook-addon-anatomy.ngnomads.dev/">storybook-addon-anatomy</a></h3>
           <p>The anatomy view for Storybook: handwritten notes with live controls, slots and a box-model overlay on top of your component.</p>
           <div class="install"><code id="i5">npm i -D @ng-nomads/storybook-addon-anatomy</code><button class="copy" type="button" data-copy="i5" aria-label="Copy the storybook-addon-anatomy install command">Copy</button></div>
+          <div class="downloads" data-downloads="@ng-nomads/storybook-addon-anatomy"></div>
           <div class="links"><a href="https://storybook-addon-anatomy.ngnomads.dev/">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/storybook-addon-anatomy">npm</a></div>
         </article>
       </div>
@@ -328,6 +336,26 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
       if (!navigator.clipboard) { done('Copy failed'); return; }
       navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Copy failed'); });
     });
+  });
+
+  // Download counts: npm gives one number per day for the last 30 days. The last 7 days are the week.
+  // If npm does not answer, the row stays empty.
+  document.querySelectorAll('[data-downloads]').forEach(function (row) {
+    var add = function (count, label) {
+      var item = document.createElement('span');
+      var number = document.createElement('strong');
+      number.textContent = count.toLocaleString('en');
+      item.append(number, ' ' + label);
+      row.append(item);
+    };
+    var sum = function (days) { return days.reduce(function (total, day) { return total + day.downloads; }, 0); };
+    fetch('https://api.npmjs.org/downloads/range/last-month/' + row.dataset.downloads)
+      .then(function (reply) { if (!reply.ok) { throw new Error('npm status ' + reply.status); } return reply.json(); })
+      .then(function (data) {
+        add(sum(data.downloads.slice(-7)), 'weekly downloads');
+        add(sum(data.downloads), 'monthly');
+      })
+      .catch(function () {});
   });
 </script>
 </body>
