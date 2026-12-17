@@ -53,4 +53,5 @@ write(join(out, 'robots.txt'), files.robots);
 write(join(out, 'sitemap.xml'), files.sitemap);
 write(join(out, 'CNAME'), files.cname);
 copyFileSync(join(here, '..', 'assets', 'favicon.svg'), join(out, 'favicon.svg'));
+copyFileSync(join(here, '..', 'assets', 'byline.woff2'), join(out, 'byline.woff2'));
 console.log(`Built ${args.name} -> ${out} (${rendered.toc.length} toc entries, ${rendered.images.length} images)`);
