@@ -12,7 +12,7 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir _site
-          cp -r index.html assets CNAME robots.txt sitemap.xml _site/
+          cp -r index.html 404.html missing assets CNAME robots.txt sitemap.xml _site/
           rm -f _site/assets/social-card.svg
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
