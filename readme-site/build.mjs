@@ -35,7 +35,7 @@ for (const image of rendered.images) {
 }
 
 const toc = rendered.toc.map((h) => `<li class="l${h.level}"><a href="#${esc(h.id)}">${esc(h.text)}</a></li>`).join('');
-const githubLink = args.github ? `\n    <a href="https://github.com/${esc(args.github)}">GitHub</a>` : '';
+const githubLink = args.github ? `\n    <a href="https://github.com/${esc(args.github)}" target="_blank" rel="noopener">GitHub</a>` : '';
 const sameAs = [`https://www.npmjs.com/package/${args.npm}`, ...(args.github ? [`https://github.com/${args.github}`] : [])];
 const jsonld = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: args.name, description, url: args.url,

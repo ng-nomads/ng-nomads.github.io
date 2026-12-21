@@ -28,16 +28,17 @@ code, pre { font-family: var(--mono); font-size: 14.5px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 18px; min-height: 48px; }
 .brand img { width: 32px; height: 32px; display: block; }
-/* "by Ngnomads": a subset of Dancing Script (SIL OFL 1.1) with the letters of the byline. */
-@font-face { font-family: 'Byline Script'; src: url('/byline.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-.site-name { --mark: 52px; --title: 24px; --by: 17px; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+/* "by Ngnomads": a subset of Sacramento (SIL OFL 1.1), renamed "Ngnomads Byline" as the license asks, with the letters of the byline. */
+@font-face { font-family: 'Byline Script'; src: url('/byline.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+.site-name { --mark: 52px; --title: 24px; --by: 21px; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 /* The mark is as high as the title and the byline together. The byline sits in the free space below the title. */
 .site-name .brand { align-items: flex-start; gap: 12px; height: var(--mark); min-height: 0; color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--title); line-height: calc(var(--mark) * 0.58); letter-spacing: -0.01em; white-space: nowrap; max-width: 100%; }
 .site-name .brand img { width: var(--mark); height: var(--mark); flex: none; }
 .site-name .brand:hover { color: var(--accent); }
-.byline { position: relative; margin: calc(var(--mark) * -0.42) 0 0 calc(var(--mark) + 13px); font: 700 var(--by)/calc(var(--mark) * 0.42) 'Byline Script', cursive; letter-spacing: 0.09em; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.byline:hover { color: var(--accent); }
-@media (max-width: 720px) { .site-name { --mark: 44px; --title: 18px; --by: 15px; } }
+.byline { position: relative; display: inline-block; margin: calc(var(--mark) * -0.42) 0 0 calc(var(--mark) + 8px); padding: 1px 12px 5px 11px; border: 1.5px solid #7cc4f5; border-radius: 999px; background: #131921; color: #fff; font: 400 var(--by)/calc(var(--mark) * 0.42 - 4px) 'Byline Script', cursive; -webkit-text-stroke: 0.5px currentColor; letter-spacing: 0.03em; text-decoration: none; white-space: nowrap; transition: border-color 150ms, box-shadow 150ms; }
+/* Like the alexa button: a navy pill with a light blue outline. */
+.byline:hover, .byline:focus-visible { color: #fff; border-color: #a8dcff; box-shadow: 0 0 0 3px rgb(124 196 245 / 0.3); }
+@media (max-width: 720px) { .site-name { --mark: 44px; --title: 18px; --by: 19px; } }
 .nav { display: flex; gap: 4px; }
 .nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px; border-radius: var(--radius-sm); }
 .nav a:hover { color: var(--ink); background: var(--surface-2); }

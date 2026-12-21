@@ -25,6 +25,6 @@ export function notFoundPage(name, url, css) {
 <link rel="icon" href="${url}favicon.svg" type="image/svg+xml"><style>${css}</style></head>
 <body><main class="notfound"><h1>Page not found</h1>
 <p>This address does not exist. Even nomads take a wrong turn.</p>
-<p><a href="${url}">Back to ${name}</a> · <a href="https://ngnomads.dev/">ng-nomads</a></p></main></body></html>
+<p><a href="${url}">Back to ${name}</a> · <a href="https://ngnomads.dev/" target="_blank" rel="noopener">ng-nomads</a></p></main></body></html>
 `;
 }

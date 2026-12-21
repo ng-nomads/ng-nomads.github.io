@@ -38,7 +38,8 @@ export function renderReadme(markdown, { github }) {
         let target = href;
         if (github && isRelative(href)) target = `https://github.com/${github}/blob/main/${href.replace(/^\.\//, '')}`;
         const t = title ? ` title="${escapeHtml(title)}"` : '';
-        return `<a href="${escapeHtml(target)}"${t}>${this.parser.parseInline(tokens)}</a>`;
+        const newTab = /^https?:\/\//.test(target) ? ' target="_blank" rel="noopener"' : '';
+        return `<a href="${escapeHtml(target)}"${t}${newTab}>${this.parser.parseInline(tokens)}</a>`;
       },
     },
   });
