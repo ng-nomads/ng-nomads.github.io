@@ -129,15 +129,24 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-.card h3 { font-size: 20px; margin: 0; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.card h3 { font-size: 22px; line-height: 1.25; margin: 0; letter-spacing: -0.015em; font-weight: 700; }
 .card h3 a { color: var(--ink); text-decoration: none; }
 .card h3 a:hover { color: var(--accent); }
+.tagline { margin: 4px 0 0; color: var(--accent); font-size: 15.5px; font-weight: 500; line-height: 1.4; flex: none; }
 .card p { margin: 0; color: var(--ink-2); font-size: 16px; flex: 1; }
-.links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
-.links a { display: inline-flex; align-items: center; min-height: 40px; }
-.downloads { min-height: 24px; font-size: 15px; line-height: 24px; }
-.downloads a { color: #06c; }
-.downloads strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.card .tagline { flex: none; color: var(--accent); }
+/* "Site", "npm", "GitHub": a subset of Sacramento (SIL OFL 1.1), renamed as the license asks, like the "by Ngnomads" byline. */
+@font-face { font-family: 'Ngnomads Link Script'; src: url('assets/link-script.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+.links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 27px/1 'Ngnomads Link Script', cursive; -webkit-text-stroke: 0.45px currentColor; letter-spacing: 0.06em; color: var(--ink); text-decoration: none; transition: color 150ms; }
+.links a:hover, .links a:focus-visible { color: #06c; }
+.downloads { flex: none; min-width: 72px; min-height: 44px; text-align: right; line-height: 1.2; }
+.downloads a { display: inline-flex; flex-direction: column; align-items: flex-end; color: #06c; text-decoration: none; }
+.downloads a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.downloads strong { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.downloads span { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+@media (prefers-color-scheme: dark) { .links a:hover, .links a:focus-visible { color: #4da3ff; } }
 @media (prefers-color-scheme: dark) { .downloads a { color: var(--accent); } }
 .install { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--code-bg); padding: 0 4px 0 12px; min-height: 40px; max-width: 100%; }
 .install code { font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -251,62 +260,102 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   <section id="projects" aria-labelledby="projects-title">
     <div class="wrap">
       <h2 id="projects-title">Projects</h2>
-      <p class="intro">Seven tools, all open source under the MIT licence. Each one has its own site, which is generated from its README, because we believe in documentation that cannot drift.</p>
+      <p class="intro">Eight tools, all open source under the MIT licence. Each one has its own site, which is generated from its README, because we believe in documentation that cannot drift.</p>
       <div class="cards">
         <article class="card">
-          <h3><a href="https://neodocs.ngnomads.dev/" target="_blank" rel="noopener">neo-docs</a></h3>
-          <p>Docs sites for Angular libraries, with a live anatomy view of each component. It reads your source, so the API tables match the code.</p>
+          <header class="card-head">
+            <div>
+              <h3><a href="https://neodocs.ngnomads.dev/" target="_blank" rel="noopener">neo-docs</a></h3>
+              <p class="tagline">Docs sites for Angular libraries</p>
+            </div>
+            <div class="downloads" data-downloads="@ng-nomads/neo-docs"></div>
+          </header>
+          <p>With a live anatomy view of each component. It reads your source, so the API tables match the code.</p>
           <div class="install"><code id="i1">npm i -D @ng-nomads/neo-docs</code><button class="copy" type="button" data-copy="i1" aria-label="Copy the neo-docs install command">Copy</button></div>
-          <div class="downloads" data-downloads="@ng-nomads/neo-docs"></div>
           <div class="links"><a href="https://neodocs.ngnomads.dev/" target="_blank" rel="noopener">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/neo-docs" target="_blank" rel="noopener">npm</a><a href="https://github.com/ng-nomads/neo-docs" target="_blank" rel="noopener">GitHub</a></div>
         </article>
         <article class="card">
-          <h3><a href="https://mcpify.ngnomads.dev/" target="_blank" rel="noopener">mcpify</a></h3>
-          <p>Gives any Angular library an MCP server, so AI assistants look up its real components, inputs and usage. Works from the installed package, even with no docs; Storybook, Compodoc or neo-docs data make it richer.</p>
+          <header class="card-head">
+            <div>
+              <h3><a href="https://mcpify.ngnomads.dev/" target="_blank" rel="noopener">mcpify</a></h3>
+              <p class="tagline">An MCP server for any Angular library</p>
+            </div>
+            <div class="downloads" data-downloads="@ng-nomads/mcpify"></div>
+          </header>
+          <p>AI assistants look up its real components, inputs and usage. Works from the installed package, even with no docs; Storybook, Compodoc or neo-docs data make it richer.</p>
           <div class="install"><code id="i6">npx @ng-nomads/mcpify --package @acme/ui</code><button class="copy" type="button" data-copy="i6" aria-label="Copy the mcpify command">Copy</button></div>
-          <div class="downloads" data-downloads="@ng-nomads/mcpify"></div>
           <div class="links"><a href="https://mcpify.ngnomads.dev/" target="_blank" rel="noopener">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/mcpify" target="_blank" rel="noopener">npm</a><a href="https://github.com/ng-nomads/mcpify" target="_blank" rel="noopener">GitHub</a></div>
         </article>
         <article class="card">
-          <h3><a href="https://llmify.ngnomads.dev/" target="_blank" rel="noopener">llmify</a></h3>
+          <header class="card-head">
+            <div>
+              <h3><a href="https://llmify.ngnomads.dev/" target="_blank" rel="noopener">llmify</a></h3>
+              <p class="tagline">Teach AI agents your library</p>
+            </div>
+            <div class="downloads" data-downloads="@ng-nomads/llmify"></div>
+          </header>
           <p>Turns a built Angular library into llms.txt files, an agent skill and a plugin for Claude Code and Codex. Ship the plugin in your npm package, and your users' agents know the real API.</p>
           <div class="install"><code id="i7">npx @ng-nomads/llmify llms --package @acme/ui</code><button class="copy" type="button" data-copy="i7" aria-label="Copy the llmify command">Copy</button></div>
-          <div class="downloads" data-downloads="@ng-nomads/llmify"></div>
           <div class="links"><a href="https://llmify.ngnomads.dev/" target="_blank" rel="noopener">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/llmify" target="_blank" rel="noopener">npm</a><a href="https://github.com/ng-nomads/llmify" target="_blank" rel="noopener">GitHub</a></div>
         </article>
         <article class="card">
-          <h3><a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">declaudify</a></h3>
+          <header class="card-head">
+            <div>
+              <h3><a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">declaudify</a></h3>
+              <p class="tagline">Your design, not the AI look</p>
+            </div>
+            <div class="downloads" data-downloads="@ng-nomads/declaudify"></div>
+          </header>
           <p>Not every app built with an AI agent should look like one. declaudify tells Claude Code, Codex and Mistral Vibe to use your design system or your default style, and checks the UI for the default AI look.</p>
           <div class="install"><code id="i8">npx @ng-nomads/declaudify init</code><button class="copy" type="button" data-copy="i8" aria-label="Copy the declaudify command">Copy</button></div>
-          <div class="downloads" data-downloads="@ng-nomads/declaudify"></div>
           <div class="links"><a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">npm</a></div>
         </article>
         <article class="card">
-          <h3><a href="https://ngflex2tailwind.ngnomads.dev/" target="_blank" rel="noopener">ngflex2tailwind</a></h3>
+          <header class="card-head">
+            <div>
+              <h3><a href="https://ngflex2tailwind.ngnomads.dev/" target="_blank" rel="noopener">ngflex2tailwind</a></h3>
+              <p class="tagline">From Flex Layout to Tailwind</p>
+            </div>
+            <div class="downloads" data-downloads="@ng-nomads/ngflex2tailwind"></div>
+          </header>
           <p>Angular Flex Layout is deprecated. This tool migrates its directives, such as <code>fxLayout</code> and <code>fxFlex</code>, to Tailwind classes.</p>
           <div class="install"><code id="i2">npx @ng-nomads/ngflex2tailwind</code><button class="copy" type="button" data-copy="i2" aria-label="Copy the ngflex2tailwind command">Copy</button></div>
-          <div class="downloads" data-downloads="@ng-nomads/ngflex2tailwind"></div>
           <div class="links"><a href="https://ngflex2tailwind.ngnomads.dev/" target="_blank" rel="noopener">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/ngflex2tailwind" target="_blank" rel="noopener">npm</a><a href="https://github.com/ng-nomads/ngflex2tailwind" target="_blank" rel="noopener">GitHub</a></div>
         </article>
         <article class="card">
-          <h3><a href="https://tailwind2css.ngnomads.dev/" target="_blank" rel="noopener">tailwind2css</a></h3>
+          <header class="card-head">
+            <div>
+              <h3><a href="https://tailwind2css.ngnomads.dev/" target="_blank" rel="noopener">tailwind2css</a></h3>
+              <p class="tagline">From Tailwind to plain CSS</p>
+            </div>
+            <div class="downloads" data-downloads="@ng-nomads/tailwind2css"></div>
+          </header>
           <p>Turns the Tailwind classes in your HTML, TypeScript and SCSS into plain CSS rules, for when you want to leave Tailwind.</p>
           <div class="install"><code id="i3">npx @ng-nomads/tailwind2css</code><button class="copy" type="button" data-copy="i3" aria-label="Copy the tailwind2css command">Copy</button></div>
-          <div class="downloads" data-downloads="@ng-nomads/tailwind2css"></div>
           <div class="links"><a href="https://tailwind2css.ngnomads.dev/" target="_blank" rel="noopener">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/tailwind2css" target="_blank" rel="noopener">npm</a><a href="https://github.com/ng-nomads/tailwind2css" target="_blank" rel="noopener">GitHub</a></div>
         </article>
         <article class="card">
-          <h3><a href="https://storybook-addon-code.ngnomads.dev/" target="_blank" rel="noopener">storybook-addon-code</a></h3>
-          <p>A Storybook panel that shows the HTML, TS and SCSS of the current story, with a copy button for each file.</p>
+          <header class="card-head">
+            <div>
+              <h3><a href="https://storybook-addon-code.ngnomads.dev/" target="_blank" rel="noopener">storybook-addon-code</a></h3>
+              <p class="tagline">The source code panel for Storybook</p>
+            </div>
+            <div class="downloads" data-downloads="@ng-nomads/storybook-addon-code"></div>
+          </header>
+          <p>Shows the HTML, TS and SCSS of the current story, with a copy button for each file.</p>
           <div class="install"><code id="i4">npm i -D @ng-nomads/storybook-addon-code</code><button class="copy" type="button" data-copy="i4" aria-label="Copy the storybook-addon-code install command">Copy</button></div>
-          <div class="downloads" data-downloads="@ng-nomads/storybook-addon-code"></div>
           <div class="links"><a href="https://storybook-addon-code.ngnomads.dev/" target="_blank" rel="noopener">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/storybook-addon-code" target="_blank" rel="noopener">npm</a><a href="https://github.com/ng-nomads/storybook-addon-code" target="_blank" rel="noopener">GitHub</a></div>
         </article>
         <article class="card">
-          <h3><a href="https://storybook-addon-anatomy.ngnomads.dev/" target="_blank" rel="noopener">storybook-addon-anatomy</a></h3>
-          <p>The anatomy view for Storybook: handwritten notes with live controls, slots and a box-model overlay on top of your component.</p>
+          <header class="card-head">
+            <div>
+              <h3><a href="https://storybook-addon-anatomy.ngnomads.dev/" target="_blank" rel="noopener">storybook-addon-anatomy</a></h3>
+              <p class="tagline">The anatomy view for Storybook</p>
+            </div>
+            <div class="downloads" data-downloads="@ng-nomads/storybook-addon-anatomy"></div>
+          </header>
+          <p>Handwritten notes with live controls, slots and a box-model overlay on top of your component.</p>
           <div class="install"><code id="i5">npm i -D @ng-nomads/storybook-addon-anatomy</code><button class="copy" type="button" data-copy="i5" aria-label="Copy the storybook-addon-anatomy install command">Copy</button></div>
-          <div class="downloads" data-downloads="@ng-nomads/storybook-addon-anatomy"></div>
           <div class="links"><a href="https://storybook-addon-anatomy.ngnomads.dev/" target="_blank" rel="noopener">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/storybook-addon-anatomy" target="_blank" rel="noopener">npm</a></div>
         </article>
       </div>
@@ -373,8 +422,11 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
       var link = document.createElement('a');
       var number = document.createElement('strong');
       link.href = 'https://www.npmjs.com/package/' + name;
+      var label = document.createElement('span');
       number.textContent = count.toLocaleString('en');
-      link.append(number, ' weekly downloads');
+      label.textContent = 'weekly downloads';
+      link.setAttribute('aria-label', number.textContent + ' weekly downloads on npm');
+      link.append(number, label);
       row.append(link);
     }).catch(function () {});
   });
