@@ -196,6 +196,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
     <img src="assets/ng-nomads-mark.svg" alt="" width="32" height="32">ng-nomads
   </a>
   <nav class="nav" aria-label="Page">
+    <a href="#story">Our story</a>
     <a href="#why-angular">Why Angular</a>
     <a href="#projects">Projects</a>
     <a href="#next">What's next</a>
@@ -216,6 +217,30 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
     </div>
     <p class="aside">No tent, no campfire, no venture capital. Just <code>npm</code> and a firm opinion about dependency injection.</p>
   </div>
+
+  <section id="story" aria-labelledby="story-title">
+    <div class="wrap two">
+      <div class="prose">
+        <h2 id="story-title">Why ng-nomads</h2>
+        <p>Nomads do not stay in one place. Neither does a frontend. We move from library to library and from version to version. Some moves are easy. Some break half the app on a Friday afternoon.</p>
+        <p>The reasons to move get stronger every year. A critical vulnerability shows up, and the fix is only in the next major version. A library that the whole app depends on slows down, and then stops. Angular Flex Layout was one of them: everywhere one year, deprecated soon after. Staying put is not a safe plan any more.</p>
+        <p>So in 2021 we started with one question: what if a migration were planned, not panicked? We began with the people who make the libraries. When a library author describes each version clearly and ships the migration with it, every team that uses the library can move with confidence. We call that an <strong>informed migration</strong>: you know what changes, what breaks and how to get back, before you start.</p>
+        <p>Every tool on this page serves that idea. Docs that match the code, so you know what you have. Migrations that do the work, so you can leave a library that stopped. Skills for AI agents, so the agent knows which version you are on.</p>
+        <p><strong>We pack up, we move, and we arrive with the app still working.</strong> That is the nomad part.</p>
+      </div>
+      <div class="code" aria-label="An informed migration">
+<pre tabindex="0"><code><span class="c"># An informed migration</span>
+<span class="k">know</span>      what changed, version by version
+<span class="k">check</span>     what breaks and what is safe
+<span class="k">plan</span>      one step at a time, with a way back
+<span class="k">move</span>      with a command, not a weekend
+
+<span class="c"># Who makes it possible?</span>
+<span class="k">authors</span>   ship clear docs and a migration
+<span class="k">teams</span>     upgrade on time, without the panic</code></pre>
+      </div>
+    </div>
+  </section>
 
   <section id="why-angular" aria-labelledby="why-title">
     <div class="wrap">
