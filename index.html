@@ -111,10 +111,10 @@ section + section, .hero + section { border-top: 1px solid var(--line); }
 h2 { font-size: 34px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; margin: 0 0 12px; }
 h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .intro { color: var(--ink-2); font-size: 18px; margin: 0 0 40px; max-width: 700px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
 .grid p, .point p { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
 .feature { border-top: 1px solid var(--line-2); padding-top: 20px; }
-.points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 48px; counter-reset: point; }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; counter-reset: point; }
 .point { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; }
 .point::before {
   counter-increment: point; content: counter(point);
@@ -127,7 +127,7 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .prose p:last-child { margin-bottom: 0; }
 .prose strong { color: var(--ink); font-weight: 500; }
 
-.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .card h3 { font-size: 22px; line-height: 1.25; margin: 0; letter-spacing: -0.015em; font-weight: 700; }
@@ -168,7 +168,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
 .foot .brand { font-size: 16px; }
 .foot .brand img { height: 24px; width: 24px; }
 
-@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 @media (max-width: 720px) {
   :root { --gutter: 16px; }
   body { font-size: 16px; }
