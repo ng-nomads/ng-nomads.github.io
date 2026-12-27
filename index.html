@@ -144,6 +144,10 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .downloads a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .downloads strong { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .downloads span { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.downloads .face { grid-area: 1 / 1; color: inherit; display: flex; flex-direction: column; align-items: flex-end; transition: opacity 400ms, transform 400ms; }
+.downloads .face.back, .downloads.flipped .face.front { opacity: 0; transform: translateY(6px); }
+.downloads.flipped .face.back { opacity: 1; transform: none; }
+.downloads a.flip { display: inline-grid; }
 @media (prefers-color-scheme: dark) { .links a:hover, .links a:focus-visible { color: #4da3ff; } }
 @media (prefers-color-scheme: dark) { .downloads a { color: var(--accent); } }
 .install { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--code-bg); padding: 0 4px 0 12px; min-height: 40px; max-width: 100%; }
@@ -426,33 +430,66 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
     });
   });
 
-  // Download counts: the npm downloads of the last 7 days, with a link to the npm page that shows the same number.
-  // npm sometimes refuses a request, so the page asks again two times. After that the row stays empty.
-  async function loadDownloads(name, retries) {
+  // Download counts from npm: the last 7 days and the total since the first release.
+  // The two numbers change places every 10 s. npm sometimes refuses a request, so the page asks again two times.
+  async function getJson(url, retries) {
     try {
-      var reply = await fetch('https://api.npmjs.org/downloads/point/last-week/' + name);
+      var reply = await fetch(url);
       if (!reply.ok) { throw new Error('npm status ' + reply.status); }
-      return (await reply.json()).downloads;
+      return await reply.json();
     } catch (error) {
       if (retries === 0) { throw error; }
       await new Promise(function (resolve) { setTimeout(resolve, 2000); });
-      return loadDownloads(name, retries - 1);
+      return getJson(url, retries - 1);
     }
+  }
+  function day(date) { return date.toISOString().slice(0, 10); }
+  // npm gives at most 18 months in one request. Add windows of 540 days until a window has no downloads.
+  async function loadTotal(name) {
+    var total = 0, end = new Date();
+    for (var i = 0; i < 10; i++) {
+      var start = new Date(end.getTime() - 539 * 86400000);
+      var count = (await getJson('https://api.npmjs.org/downloads/point/' + day(start) + ':' + day(end) + '/' + name, 2)).downloads;
+      if (!count) { break; }
+      total += count;
+      end = new Date(start.getTime() - 86400000);
+    }
+    return total;
+  }
+  function face(side, count, text) {
+    var box = document.createElement('span'), number = document.createElement('strong'), label = document.createElement('span');
+    box.className = 'face ' + side;
+    number.textContent = count.toLocaleString('en');
+    label.textContent = text;
+    box.append(number, label);
+    return box;
+  }
+  function showDownloads(row, name, weekly, total) {
+    var link = document.createElement('a');
+    link.href = 'https://www.npmjs.com/package/' + name;
+    link.className = 'flip';
+    var label = weekly.toLocaleString('en') + ' weekly downloads';
+    link.append(face('front', weekly, 'weekly downloads'));
+    // When npm does not give the total, the row shows only the weekly number and does not change.
+    if (total !== null) {
+      label += ', ' + total.toLocaleString('en') + ' downloads in total';
+      link.append(face('back', total, 'total downloads'));
+    }
+    link.setAttribute('aria-label', label + ', on npm');
+    link.querySelectorAll('.face').forEach(function (box) { box.setAttribute('aria-hidden', 'true'); });
+    row.append(link);
   }
   document.querySelectorAll('[data-downloads]').forEach(function (row) {
     var name = row.dataset.downloads;
-    loadDownloads(name, 2).then(function (count) {
-      var link = document.createElement('a');
-      var number = document.createElement('strong');
-      link.href = 'https://www.npmjs.com/package/' + name;
-      var label = document.createElement('span');
-      number.textContent = count.toLocaleString('en');
-      label.textContent = 'weekly downloads';
-      link.setAttribute('aria-label', number.textContent + ' weekly downloads on npm');
-      link.append(number, label);
-      row.append(link);
+    getJson('https://api.npmjs.org/downloads/point/last-week/' + name, 2).then(function (week) {
+      return loadTotal(name).catch(function () { return null; }).then(function (total) { showDownloads(row, name, week.downloads, total); });
     }).catch(function () {});
   });
+  setInterval(function () {
+    document.querySelectorAll('.downloads').forEach(function (row) {
+      if (row.querySelector('.face.back')) { row.classList.toggle('flipped'); }
+    });
+  }, 10000);
 </script>
 </body>
 </html>
