@@ -5,6 +5,9 @@ import { gfmHeadingId, getHeadingList } from 'marked-gfm-heading-id';
 const escapeHtml = (/** @type {string} */ s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const isRelative = (/** @type {string} */ u) => !/^([a-z][a-z0-9+.-]*:|\/\/|#|\/)/i.test(u);
+// Plain text of a rendered header cell, safe inside an attribute. Entities that marked made stay as they are.
+const toLabel = (/** @type {string} */ html) =>
+  html.replace(/<[^>]+>/g, '').replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').trim();
 
 /**
  * Render a README.
@@ -25,9 +28,11 @@ export function renderReadme(markdown, { github }) {
         return `<div class="code"><div class="code-head"><span>${label}</span><button class="copy" type="button" data-copy="${id}" aria-label="Copy this code">Copy</button></div><pre tabindex="0" id="${id}"><code>${escapeHtml(text)}</code></pre></div>\n`;
       },
       table(token) {
+        const labels = token.header.map((c) => toLabel(/** @type {string} */ (this.parser.parseInline(c.tokens))));
         const head = this.tablerow({ text: token.header.map((c) => this.tablecell(c)).join('') });
-        const body = token.rows.map((r) => this.tablerow({ text: r.map((c) => this.tablecell(c)).join('') })).join('');
-        return `<div class="table-wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>\n`;
+        const cell = (c, i) => this.tablecell(c).replace('<td', () => `<td data-label="${labels[i]}"`);
+        const body = token.rows.map((r) => this.tablerow({ text: r.map(cell).join('') })).join('');
+        return `<div class="table-wrap"><table class="cards"><thead>${head}</thead><tbody>${body}</tbody></table></div>\n`;
       },
       image({ href, title, text }) {
         if (isRelative(href)) images.add(href.split(/[?#]/)[0]);
