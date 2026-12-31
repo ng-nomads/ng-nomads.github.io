@@ -159,11 +159,13 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .code-head span { font-size: 14px; color: var(--ink-3); }
 .code pre { margin: 0; padding: 16px; overflow-x: auto; line-height: 1.6; }
 .k { color: var(--tok-key); } .c { color: var(--tok-com); }
-.roadmap { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
-.roadmap li { padding: 20px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 4px 24px; }
-.roadmap strong { font-weight: 500; }
-.roadmap span { color: var(--ink-2); }
-.closer { margin: 40px 0 0; font-size: 20px; color: var(--ink); }
+
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.tool-grid .card { min-width: 0; }
+.tool-link { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; font: 500 15px/1.3 var(--mono); overflow-wrap: anywhere; }
+.tool-grid .install { display: flex; justify-content: space-between; padding-top: 4px; padding-bottom: 4px; }
+.tool-grid .install code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tool-grid .copy { flex: none; }
 
 footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--ink-3); font-size: 15px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
@@ -188,7 +190,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   .intro { font-size: 16px; margin-bottom: 28px; }
   .grid, .points, .cards { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .cards { gap: 16px; }
-  .roadmap li { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -203,7 +204,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
     <a href="#story">Our story</a>
     <a href="#why-angular">Why Angular</a>
     <a href="#projects">Projects</a>
-    <a href="#next">What's next</a>
+    <a href="#which-tool">Which tool</a>
     <a class="btn" href="https://github.com/ng-nomads" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
       GitHub
@@ -283,6 +284,65 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
       </div>
     </div>
   </section>
+
+  <!-- which-tool:start -->
+  <section id="which-tool" aria-labelledby="which-tool-title">
+    <div class="wrap">
+      <h2 id="which-tool-title">Which tool do I need?</h2>
+      <p class="intro">Find your task. Each tool does one job and works alone.</p>
+      <div class="tool-grid">
+        <article class="card">
+          <h3>A docs site for my Angular library</h3>
+          <a class="tool-link" href="https://neodocs.ngnomads.dev/" target="_blank" rel="noopener">neo-docs</a>
+          <p>It reads your source, so the API tables always match the code. Each component gets a live anatomy view.</p>
+          <div class="install"><code id="wt-neo-docs">npm i -D @ng-nomads/neo-docs &amp;&amp; npx neo-docs dev</code><button class="copy" type="button" data-copy="wt-neo-docs" aria-label="Copy the neo-docs command">Copy</button></div>
+        </article>
+        <article class="card">
+          <h3>AI agents that use my library correctly</h3>
+          <a class="tool-link" href="https://llmify.ngnomads.dev/" target="_blank" rel="noopener">llmify</a>
+          <p>For library teams. Ship an agent skill and llms.txt files with your package, so every user's agent knows the real API.</p>
+          <div class="install"><code id="wt-llmify">npx @ng-nomads/llmify skill --package @acme/ui</code><button class="copy" type="button" data-copy="wt-llmify" aria-label="Copy the llmify command">Copy</button></div>
+        </article>
+        <article class="card">
+          <h3>Exact API answers for my agent, for any Angular library</h3>
+          <a class="tool-link" href="https://mcpify.ngnomads.dev/" target="_blank" rel="noopener">mcpify</a>
+          <p>For app teams. An MCP server that reads the installed package. The library team does not need to do anything.</p>
+          <div class="install"><code id="wt-mcpify">npx @ng-nomads/mcpify inspect --package @acme/ui</code><button class="copy" type="button" data-copy="wt-mcpify" aria-label="Copy the mcpify command">Copy</button></div>
+        </article>
+        <article class="card">
+          <h3>An app that does not look like the default AI UI</h3>
+          <a class="tool-link" href="https://declaudify.ngnomads.dev/" target="_blank" rel="noopener">declaudify</a>
+          <p>Your agent follows your design system or your style, and a check finds the default AI look.</p>
+          <div class="install"><code id="wt-declaudify">npx @ng-nomads/declaudify init</code><button class="copy" type="button" data-copy="wt-declaudify" aria-label="Copy the declaudify command">Copy</button></div>
+        </article>
+        <article class="card">
+          <h3>Angular code next to each Storybook story</h3>
+          <a class="tool-link" href="https://storybook-addon-ngcode.ngnomads.dev/" target="_blank" rel="noopener">storybook-addon-ngcode</a>
+          <p>Shows the template, component and styles of each story, made from the component and its args.</p>
+          <div class="install"><code id="wt-storybook-addon-ngcode">npm i -D @ng-nomads/storybook-addon-ngcode</code><button class="copy" type="button" data-copy="wt-storybook-addon-ngcode" aria-label="Copy the storybook-addon-ngcode command">Copy</button></div>
+        </article>
+        <article class="card">
+          <h3>A component explained with notes and arrows</h3>
+          <a class="tool-link" href="https://storybook-addon-anatomy.ngnomads.dev/" target="_blank" rel="noopener">storybook-addon-anatomy</a>
+          <p>Handwritten notes, slots and a box-model overlay on top of the live component in Storybook.</p>
+          <div class="install"><code id="wt-storybook-addon-anatomy">npm i -D @ng-nomads/storybook-addon-anatomy</code><button class="copy" type="button" data-copy="wt-storybook-addon-anatomy" aria-label="Copy the storybook-addon-anatomy command">Copy</button></div>
+        </article>
+        <article class="card">
+          <h3>Leave Angular Flex Layout</h3>
+          <a class="tool-link" href="https://ngflex2tailwind.ngnomads.dev/" target="_blank" rel="noopener">ngflex2tailwind</a>
+          <p>Moves fxLayout, fxFlex and the other Flex Layout directives to Tailwind classes.</p>
+          <div class="install"><code id="wt-ngflex2tailwind">npx @ng-nomads/ngflex2tailwind -p ./src</code><button class="copy" type="button" data-copy="wt-ngflex2tailwind" aria-label="Copy the ngflex2tailwind command">Copy</button></div>
+        </article>
+        <article class="card">
+          <h3>Leave Tailwind</h3>
+          <a class="tool-link" href="https://tailwind2css.ngnomads.dev/" target="_blank" rel="noopener">tailwind2css</a>
+          <p>Turns the Tailwind classes in your HTML, TypeScript and SCSS into plain CSS rules.</p>
+          <div class="install"><code id="wt-tailwind2css">npx @ng-nomads/tailwind2css src ./tailwind.css</code><button class="copy" type="button" data-copy="wt-tailwind2css" aria-label="Copy the tailwind2css command">Copy</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- which-tool:end -->
 
   <section id="projects" aria-labelledby="projects-title">
     <div class="wrap">
@@ -386,20 +446,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
           <div class="links"><a href="https://storybook-addon-anatomy.ngnomads.dev/" target="_blank" rel="noopener">Site</a><a href="https://www.npmjs.com/package/@ng-nomads/storybook-addon-anatomy" target="_blank" rel="noopener">npm</a></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="next" aria-labelledby="next-title">
-    <div class="wrap">
-      <h2 id="next-title">What's next</h2>
-      <p class="intro">These are intentions, not promises. Promises get a lawyer. Intentions only get a milestone.</p>
-      <ul class="roadmap">
-        <li><strong>A built-in MCP server in neo-docs</strong><span>mcpify already reads neo-docs data. Next, <code>neo-docs mcp</code> serves it straight from your docs site. The model gets the real API; you get fewer creative inputs.</span></li>
-        <li><strong>More migration tools</strong><span>For old Angular codebases, the kind with a comment that says "temporary" and a date from a previous decade.</span></li>
-        <li><strong>Anatomy views everywhere</strong><span>Docs, Storybook and wherever else a component deserves to be explained with an arrow.</span></li>
-        <li><strong>Angular docs as the best thing in your repo</strong><span>Written once, checked in CI, and read by people and machines alike.</span></li>
-      </ul>
-      <p class="closer">We will keep moving. The docs will not.</p>
     </div>
   </section>
 </main>

@@ -6,6 +6,7 @@ Source of [ngnomads.dev](https://ngnomads.dev/), the ng-nomads main page. It als
 
 - `index.html`, `assets/`, `CNAME`, `robots.txt`, `sitemap.xml`: the main page. `.github/workflows/pages.yml` publishes them.
 - `readme-site/`: the builder (`build.mjs`, `template.html`, `style.css`). It turns a `README.md` into a one-page site.
+- `tools.json`, `scripts/`: the list of tools, and the scripts that write the tool sections from it.
 - `.github/workflows/readme-site.yml`: the reusable workflow that runs the builder and deploys to GitHub Pages.
 
 ## Publish a package site
@@ -33,6 +34,14 @@ node build.mjs --repo ../../some-package --out /tmp/site --name some-package \
 ```
 
 Relative images in the README are copied to the output. Relative file links become GitHub links when `--github` is set.
+
+## Add a tool
+
+1. Add one entry to `tools.json`.
+2. Run `node scripts/which-tool.mjs` to update the main page.
+3. For each tool site that has a landing page, run `node scripts/other-tools.mjs ../<repo>/landing/index.html <toolId>`.
+
+README sites read `tools.json` at build time. Their next build shows the new tool.
 
 ## Licence
 

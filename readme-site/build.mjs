@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from './lib/args.mjs';
 import { renderReadme } from './lib/render.mjs';
 import { siteFiles, notFoundPage } from './lib/site-files.mjs';
+import { loadTools } from '../scripts/lib/tools.mjs';
+import { otherToolsHtml } from '../scripts/lib/other-tools-html.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const esc = (/** @type {string} */ s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -44,7 +46,10 @@ const jsonld = JSON.stringify({
 }).replace(/</g, '\\u003c');
 const content = /<h1[\s>]/.test(rendered.html) ? rendered.html : `<h1>${esc(args.name)}</h1>\n${rendered.html}`;
 
-const values = { title: esc(title), description: esc(description), url: args.url, name: esc(args.name), npm: esc(args.npm), mark: "favicon.svg", githubLink, toc, content, jsonld, css };
+// The other tools: all tools from ../tools.json, without this package.
+const otherTools = otherToolsHtml(loadTools().filter((tool) => tool.npm !== args.npm));
+
+const values = { title: esc(title), description: esc(description), url: args.url, name: esc(args.name), npm: esc(args.npm), mark: "favicon.svg", githubLink, toc, content, jsonld, css, otherTools };
 const page = readFileSync(join(here, 'template.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key) => values[/** @type {keyof typeof values} */ (key)] ?? '');
 write(join(out, 'index.html'), page);
 write(join(out, '404.html'), notFoundPage(esc(args.name), args.url, css));
