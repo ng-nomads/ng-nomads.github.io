@@ -1,5 +1,5 @@
 {
-  "$comment": "The ng-nomads tools. One source for the \"Which tool do I need?\" section of ngnomads.dev and the \"Try our other tools\" section of each tool site. To add a tool, add one entry.",
+  "$comment": "The ng-nomads tools. One source for the \"Which tool do I need?\" tool list of ngnomads.dev and the \"Try our other tools\" section of each tool site. To add a tool, add one entry.",
   "tools": [
     { "id": "neo-docs", "name": "neo-docs", "url": "https://neodocs.ngnomads.dev/", "npm": "@ng-nomads/neo-docs",
       "need": "A docs site for my Angular library",
@@ -21,7 +21,7 @@
       "need": "Angular code next to each Storybook story",
       "use": "Shows the template, component and styles of each story, made from the component and its args.",
       "command": "npm i -D @ng-nomads/storybook-addon-ngcode" },
-    { "id": "storybook-addon-anatomy", "name": "storybook-addon-anatomy", "url": "https://storybook-addon-anatomy.ngnomads.dev/", "npm": "@ng-nomads/storybook-addon-anatomy",
+    { "id": "storybook-addon-anatomy", "name": "storybook-addon-anatomy", "url": "https://storybook-addon-anatomy.ngnomads.dev/", "npm": "@ng-nomads/storybook-addon-anatomy", "github": false,
       "need": "A component explained with notes and arrows",
       "use": "Handwritten notes, slots and a box-model overlay on top of the live component in Storybook.",
       "command": "npm i -D @ng-nomads/storybook-addon-anatomy" },
