@@ -264,21 +264,23 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   <section id="hosting" aria-labelledby="hosting-title">
     <div class="wrap two">
       <div class="prose">
-        <h2 id="hosting-title">On React, frameworks and hosting</h2>
-        <p>Let us start with respect. React is a very good library. It changed how a whole industry builds interfaces, and a lot of excellent software runs on it. We are not here to start a fight in the comments.</p>
-        <p>We do have a gentle observation. React's own docs recommend that you start a new app with a framework, such as Next.js. Next.js is built by Vercel, and many of its features work best on Vercel's platform. That is a fine business and a fine platform. It is also a decision about where your app will live, made on day one, by a <code>create</code> command.</p>
-        <p>An Angular app builds to static files, or to a Node server for server-side rendering. You can run either one almost anywhere: a CDN, a container, a small server under a desk, GitHub Pages. This very site is a pile of static files.</p>
-        <p><strong>We like our framework the way we like our hosting: portable.</strong> Nomads travel light.</p>
+        <h2 id="hosting-title">On React, and why we chose consistency</h2>
+        <p>We love React. It changed how a whole industry builds interfaces, and a lot of great software runs on it.</p>
+        <p>When we started with Angular, React belonged to one company and its advice changed often. Classes became hooks. Client rendering became server components. Today React has a neutral home in the React Foundation, under the Linux Foundation, and we are glad it does. But a React app is still a set of choices: which framework, which router, which state library, which data layer, which host. Every team picks a different set.</p>
+        <p>Before AI agents, that freedom was a strength. A good team made good choices, and people kept them in their heads.</p>
+        <p>Now an agent writes half the code, and it cannot read your team's head. Every open choice is one more place for it to guess. What agents need is consistency: one way to build a component, a form or a route, in every repo.</p>
+        <p>Angular gives us that, so we build for Angular only. llmify and mcpify are made just for Angular libraries and projects, but they lock you in nowhere else. Between them, they work with Claude Code, Codex, Cursor, Copilot and Mistral Vibe, and the sites our tools make run on any host.</p>
+        <p><strong>Nomads travel light, and pack the same way every time.</strong></p>
       </div>
-      <div class="code" aria-label="Deploy targets">
-<pre tabindex="0"><code><span class="c"># Where can an Angular build run?</span>
-<span class="k">static files</span>     any CDN or web server
-<span class="k">node ssr</span>         any machine with Node
-<span class="k">container</span>        anywhere containers run
-<span class="k">github pages</span>     you are reading it
+      <div class="code" aria-label="Where our tools work">
+<pre tabindex="0"><code><span class="c"># What our tools are built for</span>
+<span class="k">framework</span>        Angular, only
 
-<span class="c"># Where must it run?</span>
-<span class="k">answer</span>           wherever you decide</code></pre>
+<span class="c"># What they work with</span>
+<span class="k">agents</span>           Claude Code, Codex,
+                 Cursor, Copilot, Vibe
+<span class="k">hosts</span>            any CDN, server or
+                 container</code></pre>
       </div>
     </div>
   </section>
