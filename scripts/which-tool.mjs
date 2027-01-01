@@ -20,8 +20,8 @@ function card(tool) {
   return `        <article class="card">
           <header class="card-head">
             <div>
-              <h3>${esc(tool.need)}</h3>
-              <a class="tool-link" href="${esc(tool.url)}" target="_blank" rel="noopener">${name}</a>
+              <h3><a href="${esc(tool.url)}" target="_blank" rel="noopener">${name}</a></h3>
+              <p class="tagline">${esc(tool.need)}</p>
             </div>
             <div class="downloads" data-downloads="${esc(tool.npm)}"></div>
           </header>
