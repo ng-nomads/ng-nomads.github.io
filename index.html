@@ -126,6 +126,7 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 }
 .note { margin: 40px 0 0; padding-left: 16px; border-left: 3px solid var(--accent); color: var(--ink-2); max-width: 700px; }
 .two { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+.prose { max-width: 760px; }
 .prose p { margin: 0 0 16px; color: var(--ink-2); }
 .prose p:last-child { margin-bottom: 0; }
 .prose strong { color: var(--ink); font-weight: 500; }
@@ -225,7 +226,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   </div>
 
   <section id="story" aria-labelledby="story-title">
-    <div class="wrap two">
+    <div class="wrap">
       <div class="prose">
         <h2 id="story-title">Why ng-nomads</h2>
         <p>Nomads do not stay in one place. Neither does a frontend. We move from library to library and from version to version. Some moves are easy. Some break half the app on a Friday afternoon.</p>
@@ -233,17 +234,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
         <p>So in 2021 we started with one question: what if a migration were planned, not panicked? We began with the people who make the libraries. When a library author describes each version clearly and ships the migration with it, every team that uses the library can move with confidence. We call that an <strong>informed migration</strong>: you know what changes, what breaks and how to get back, before you start.</p>
         <p>Every tool on this page serves that idea. Docs that match the code, so you know what you have. Migrations that do the work, so you can leave a library that stopped. Skills for AI agents, so the agent knows which version you are on.</p>
         <p><strong>We pack up, we move, and we arrive with the app still working.</strong> That is the nomad part.</p>
-      </div>
-      <div class="code" aria-label="An informed migration">
-<pre tabindex="0"><code><span class="c"># An informed migration</span>
-<span class="k">know</span>      what changed, version by version
-<span class="k">check</span>     what breaks and what is safe
-<span class="k">plan</span>      one step at a time, with a way back
-<span class="k">move</span>      with a command, not a weekend
-
-<span class="c"># Who makes it possible?</span>
-<span class="k">authors</span>   ship clear docs and a migration
-<span class="k">teams</span>     upgrade on time, without the panic</code></pre>
       </div>
     </div>
   </section>
